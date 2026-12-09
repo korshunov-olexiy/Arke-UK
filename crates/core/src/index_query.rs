@@ -944,6 +944,12 @@ mod tests {
         assert_eq!(dm("本周"), dm("thisweek"), "zh-CN word");
         assert_eq!(dm("这个月"), dm("thismonth"), "zh-CN word");
         assert_eq!(dm("今年"), dm("thisyear"), "zh-CN word");
+        rust_i18n::set_locale("uk");
+        assert_eq!(dm("сьогодні"), dm("today"));
+        assert_eq!(dm("вчора"), dm("yesterday"));
+        assert_eq!(dm("цьоготижня"), dm("thisweek"));
+        assert_eq!(dm("цьогомісяця"), dm("thismonth"));
+        assert_eq!(dm("цьогороку"), dm("thisyear"));
         rust_i18n::set_locale("zh-TW");
         assert_eq!(dm("昨天"), Some((local(2026, 11, 7), local(2026, 11, 8))));
         // 2026-11-08 is a Sunday: this week is 11-02 (Mon) to 11-09.

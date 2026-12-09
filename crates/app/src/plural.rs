@@ -49,6 +49,12 @@ mod tests {
         let zh = |n: usize| tn!("extract.done", n, locale = "zh-TW").into_owned();
         assert_eq!(zh(1), "已解壓縮 1 個檔案");
         assert_eq!(zh(3), "已解壓縮 3 個檔案");
+        // Ukrainian uses neutral counted labels for the existing two-form mechanism.
+        let uk = |n: usize| tn!("extract.done", n, locale = "uk").into_owned();
+        assert_eq!(uk(1), "Розпаковано 1 файл");
+        assert_eq!(uk(2), "Розпаковано файлів: 2");
+        assert_eq!(uk(0), "Розпаковано файлів: 0");
+        assert_eq!(uk(21), "Розпаковано файлів: 21");
         // Extra arguments are passed through.
         let compressed = tn!("compress.done", 1, name = "a.zip", locale = "en");
         assert_eq!(compressed, "Compressed 1 file into “a.zip”");

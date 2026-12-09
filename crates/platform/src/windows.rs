@@ -448,8 +448,8 @@ pub fn supports_mica() -> bool {
 
 /// UI language: `ARKE_LANG` wins, otherwise the user locale. Traditional Chinese locales
 /// (TW, HK, MO, Hant) map to zh-TW, other Chinese ones (CN, SG, Hans, plain zh) to zh-CN,
-/// Japanese, German, Spanish and Portuguese ones to ja, de, es and pt-BR, Russian, French and
-/// Korean ones to ru, fr and ko, everything else to English.
+/// Japanese, German, Spanish and Portuguese ones to ja, de, es and pt-BR; Russian, French,
+/// Korean and Ukrainian ones to ru, fr, ko and uk; everything else to English.
 pub fn ui_locale() -> String {
     if let Ok(lang) = std::env::var("ARKE_LANG") {
         return lang;
@@ -457,8 +457,8 @@ pub fn ui_locale() -> String {
     system_locale().to_owned()
 }
 
-/// UI language Windows itself is set to (`zh-TW`, `zh-CN`, `ja`, `de`, `es`, `pt-BR`, `ru`, `fr`, `ko` or `en`), ignoring
-/// `ARKE_LANG` and the Language setting.
+/// UI language Windows itself is set to (`zh-TW`, `zh-CN`, `ja`, `de`, `es`, `pt-BR`, `ru`, `fr`,
+/// `ko`, `uk` or `en`), ignoring `ARKE_LANG` and the Language setting.
 pub(crate) fn system_locale() -> &'static str {
     locale_for(&user_locale_name())
 }
@@ -574,6 +574,8 @@ fn locale_for(system: &str) -> &'static str {
         "fr"
     } else if is_language(&lower, "ko") {
         "ko"
+    } else if is_language(&lower, "uk") {
+        "uk"
     } else {
         "en"
     }
@@ -856,6 +858,7 @@ mod locale_tests {
         assert_eq!(display_locale_for("en-US"), Some("en"));
         assert_eq!(display_locale_for("zh-TW"), Some("zh-TW"));
         assert_eq!(display_locale_for("fr-FR"), Some("fr"));
+        assert_eq!(display_locale_for("uk-UA"), Some("uk"));
         assert_eq!(display_locale_for("it-IT"), None);
     }
 
@@ -890,7 +893,7 @@ mod locale_tests {
         ] {
             assert_eq!(text_locale(ui, system), None, "{ui} on {system}");
         }
-        for ui in ["en", "de", "es", "pt-BR", "ru", "fr", ""] {
+        for ui in ["en", "de", "es", "pt-BR", "ru", "fr", "uk", ""] {
             for system in ["en-US", "zh-TW", "zh-CN", "ja-JP", "ko-KR"] {
                 assert_eq!(text_locale(ui, system), None, "{ui} on {system}");
             }
@@ -939,10 +942,13 @@ mod locale_tests {
             ("FR", "fr"),
             ("ko-KR", "ko"),
             ("ko", "ko"),
+            ("uk-UA", "uk"),
+            ("UK", "uk"),
+            ("uk_UA", "uk"),
         ] {
             assert_eq!(locale_for(system), ui, "{system}");
         }
-        for en in ["en-US", "", "zhx", "dex", "jav", "frx", "rus", "kok-IN"] {
+        for en in ["en-US", "", "zhx", "dex", "jav", "frx", "rus", "kok-IN", "ukx"] {
             assert_eq!(locale_for(en), "en", "{en}");
         }
     }
