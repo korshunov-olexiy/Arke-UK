@@ -576,6 +576,8 @@ fn locale_for(system: &str) -> &'static str {
         "fr"
     } else if is_language(&lower, "ko") {
         "ko"
+    } else if is_language(&lower, "uk") {
+        "uk"
     } else {
         "en"
     }
@@ -901,7 +903,7 @@ mod locale_tests {
         ] {
             assert_eq!(text_locale(ui, system), None, "{ui} on {system}");
         }
-        for ui in ["en", "de", "es", "pt-BR", "ru", "fr", ""] {
+        for ui in ["en", "de", "es", "pt-BR", "ru", "fr", "uk", ""] {
             for system in ["en-US", "zh-TW", "zh-CN", "ja-JP", "ko-KR"] {
                 assert_eq!(text_locale(ui, system), None, "{ui} on {system}");
             }
@@ -950,10 +952,14 @@ mod locale_tests {
             ("FR", "fr"),
             ("ko-KR", "ko"),
             ("ko", "ko"),
+            ("uk-UA", "uk"),
+            ("uk", "uk"),
         ] {
             assert_eq!(locale_for(system), ui, "{system}");
         }
-        for en in ["en-US", "", "zhx", "dex", "jav", "frx", "rus", "kok-IN"] {
+        for en in [
+            "en-US", "", "zhx", "dex", "jav", "frx", "rus", "kok-IN", "ukx",
+        ] {
             assert_eq!(locale_for(en), "en", "{en}");
         }
     }
