@@ -963,7 +963,7 @@ report.what:
   ru: "Копируется или сохраняется именно это. Имя вашей учетной записи, папка профиля и имена серверов заменены; сохраните отчет в файл, чтобы изменить его перед отправкой."
   fr: "Voici exactement ce qui est copié ou enregistré. Le nom de votre compte, votre dossier de profil et les noms de serveurs sont remplacés ; enregistrez-le dans un fichier pour le modifier avant de l'envoyer."
   ko: "복사하거나 저장하는 내용은 정확히 이 내용입니다. 계정 이름, 프로필 폴더, 서버 이름은 바뀌어 들어갑니다. 보내기 전에 수정하려면 파일로 저장하세요."
-  uk: "Копіюється або зберігається саме це. Ім'я вашого облікового запису, папку профілю та імена серверів замінено; збережіть звіт у файл, щоб змінити його перед надсиланням."
+  uk: "Копіюється або зберігається саме це. Ім’я вашого облікового запису, папку профілю та імена серверів замінено; збережіть звіт у файл, щоб змінити його перед надсиланням."
 report.github:
   en: Open an issue on GitHub
   zh-TW: 在 GitHub 回報
@@ -1191,7 +1191,7 @@ backup.desc:
   ru: "Перенесите параметры на другой компьютер или восстановите их"
   fr: "Transférez vos paramètres vers un autre ordinateur ou restaurez-les"
   ko: "설정을 다른 컴퓨터로 옮기거나 복원합니다"
-  uk: "Перенесіть параметри на інший комп'ютер або відновіть їх"
+  uk: "Перенесіть параметри на інший комп’ютер або відновіть їх"
 backup.summary:
   en: Export · Import
   zh-TW: 匯出 · 匯入
@@ -2163,7 +2163,7 @@ settings.folder_views:
   ru: "Запоминать вид для каждой папки"
   fr: "Mémoriser l'affichage de chaque dossier"
   ko: "폴더별로 보기 기억"
-  uk: "Запам'ятовувати вигляд для кожної папки"
+  uk: "Запам’ятовувати вигляд для кожної папки"
 settings.folder_views_desc:
   en: "Folders reopen with the view and sort you last picked there"
   zh-TW: "資料夾會以上次選擇的檢視與排序開啟"
@@ -2199,7 +2199,7 @@ settings.folder_views_none:
   ru: "Пока ничего не запомнено"
   fr: "Aucun mémorisé pour l'instant"
   ko: "기억된 항목이 아직 없습니다"
-  uk: "Поки нічого не запам'ятовано"
+  uk: "Поки нічого не запам’ятовано"
 settings.search_ranking:
   en: "Results"
   zh-TW: "結果排序"
@@ -2415,7 +2415,7 @@ settings.columns_desc:
   ru: "Имя показывается всегда. Перетащите заголовки, чтобы изменить порядок"
   fr: "Le nom est toujours affiché. Faites glisser les en-têtes pour réorganiser"
   ko: "이름은 항상 표시됩니다. 머리글을 끌어 순서를 바꿀 수 있습니다"
-  uk: "Ім'я показується завжди. Перетягуйте заголовки, щоб змінити порядок"
+  uk: "Ім’я показується завжди. Перетягуйте заголовки, щоб змінити порядок"
 settings.dates:
   en: "Date format"
   zh-TW: "日期格式"
@@ -3495,7 +3495,7 @@ settings.search_exclude_hint:
   ru: "Имя папки или путь"
   fr: "Nom ou chemin du dossier"
   ko: "폴더 이름 또는 경로"
-  uk: "Ім'я папки або шлях"
+  uk: "Ім’я папки або шлях"
 settings.search_exclude_none:
   en: "No folder found to exclude"
   zh-TW: "找不到可以排除的資料夾"
@@ -4544,7 +4544,7 @@ settings.group_view_sort_note:
   ru: "Для папок без запомненного вида"
   fr: "Pour les dossiers sans affichage mémorisé"
   ko: "기억된 보기가 없는 폴더에 적용"
-  uk: "Для папок без запам'ятованого вигляду"
+  uk: "Для папок без запам’ятованого вигляду"
 settings.group_tabs:
   en: "Tabs"
   zh-TW: "分頁"

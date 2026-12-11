@@ -788,7 +788,7 @@ sidebar.network_hint:
   ru: "Открытые вами общие папки появятся здесь"
   fr: "Les dossiers partagés que vous ouvrez apparaissent ici"
   ko: "연 공유 폴더가 여기에 표시됩니다"
-  uk: "Тут з'являтимуться спільні папки, які ви відкриваєте"
+  uk: "Тут з’являтимуться спільні папки, які ви відкриваєте"
 sidebar.share_label:
   en: "%{share} (%{server})"
   zh-TW: "%{share}（%{server}）"

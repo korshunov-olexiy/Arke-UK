@@ -558,7 +558,7 @@ fail.bad_name:
   ru: "Корзина не принимает имя «%{name}»"
   fr: "La Corbeille n'accepte pas le nom « %{name} »"
   ko: "휴지통에서 “%{name}”(이)라는 이름을 사용할 수 없습니다"
-  uk: "Кошик не приймає ім'я «%{name}»"
+  uk: "Кошик не приймає ім’я «%{name}»"
 fail.bad_name_inside:
   en: "“%{name}” contains names the Recycle Bin can't take (ending in a period or space, or like “con”)"
   zh-TW: "「%{name}」內有資源回收筒無法處理的名稱（結尾是句點或空格，或像「con」）"
@@ -606,7 +606,7 @@ fail.offline:
   ru: "Не удается подключиться к сетевому расположению «%{name}»"
   fr: "Impossible d'atteindre l'emplacement réseau de « %{name} »"
   ko: "“%{name}”의 네트워크 위치에 연결할 수 없습니다"
-  uk: "Не вдається з'єднатися з мережевим розташуванням «%{name}»"
+  uk: "Не вдається з’єднатися з мережевим розташуванням «%{name}»"
 fail.name_taken:
   en: "An item named “%{name}” appeared there meanwhile and was left as it is"
   zh-TW: "期間那裡出現了名為「%{name}」的項目，已保持原樣"
@@ -618,7 +618,7 @@ fail.name_taken:
   ru: "Элемент с именем «%{name}» тем временем появился там и оставлен как есть"
   fr: "Un élément nommé « %{name} » est apparu entre-temps à cet endroit et a été laissé tel quel"
   ko: "그 사이에 “%{name}”(이)라는 항목이 생겨서 그대로 두었습니다"
-  uk: "Тим часом там з'явився елемент з ім'ям «%{name}», його залишено як є"
+  uk: "Тим часом там з’явився елемент з ім’ям «%{name}», його залишено як є"
 fail.properties_lost:
   en: "“%{name}” has properties the destination can't keep"
   zh-TW: "「%{name}」有些屬性在目的地無法保留"
@@ -834,7 +834,7 @@ fail.why_name_taken:
   ru: "элемент с таким же именем тем временем появился там"
   fr: "un élément du même nom est apparu entre-temps à cet endroit"
   ko: "그 사이에 같은 이름의 항목이 생김"
-  uk: "тим часом там з'явився елемент із таким самим ім'ям"
+  uk: "тим часом там з’явився елемент із таким самим ім’ям"
 fail.why_properties_lost:
   en: "properties the destination can't keep"
   zh-TW: "有目的地無法保留的屬性"
@@ -2564,7 +2564,7 @@ ops.state_running_other:
   ru: "Готово элементов: %{count}"
   fr: "%{count} éléments effectués"
   ko: "항목 %{count}개 완료"
-  uk: "Готово елементів: %{count}"
+  uk: "Оброблено елементів: %{count}"
 ops.rate_bytes:
   en: "%{size}/s"
   zh-TW: 每秒 %{size}
@@ -2672,7 +2672,7 @@ ops.state_cancelled_other:
   ru: "Отменено · готово элементов: %{count}"
   fr: "Annulé · %{count} éléments effectués"
   ko: "취소됨 · 항목 %{count}개 완료"
-  uk: "Скасовано · готово елементів: %{count}"
+  uk: "Скасовано · оброблено елементів: %{count}"
 ops.state_failed:
   en: "Failed: %{error}"
   zh-TW: "失敗：%{error}"
@@ -3298,7 +3298,7 @@ conflict.one:
   ru: "В «%{dest}» уже есть элемент с именем «%{name}»."
   fr: "« %{dest} » contient déjà un élément nommé « %{name} »."
   ko: "“%{dest}”에 “%{name}”(이)라는 이름의 항목이 이미 있습니다."
-  uk: "У «%{dest}» уже є елемент з ім'ям «%{name}»."
+  uk: "У «%{dest}» уже є елемент з ім’ям «%{name}»."
 conflict.many:
   en: "%{count} items have names already taken in “%{dest}”."
   zh-TW: "有 %{count} 個項目的名稱在「%{dest}」裡已被使用。"
@@ -3322,7 +3322,7 @@ conflict.merged:
   ru: "Папки с одинаковыми именами объединяются, а элементы с одинаковыми именами внутри них тоже перечислены."
   fr: "Les dossiers du même nom sont fusionnés, et les éléments du même nom qu'ils contiennent sont aussi listés."
   ko: "이름이 같은 폴더는 병합되며, 그 안에서 이름이 겹치는 항목도 여기에 표시됩니다."
-  uk: "Папки з однаковими іменами об'єднуються, а елементи з однаковими іменами в них теж наведено в списку."
+  uk: "Папки з однаковими іменами об’єднуються, а елементи з однаковими іменами в них теж наведено в списку."
 conflict.for_all:
   en: "For all:"
   zh-TW: "全部："
@@ -3610,7 +3610,7 @@ elevate.waiting_other:
   ru: "Ожидают элементы: %{count} · готово: %{done}"
   fr: "%{count} éléments en attente · %{done} effectués"
   ko: "항목 %{count}개 대기 중 · %{done}개 완료"
-  uk: "Очікують елементи: %{count} · готово: %{done}"
+  uk: "Елементів в очікуванні: %{count} · виконано: %{done}"
 elevate.items_waiting_one:
   en: "1 item waiting"
   zh-TW: "%{count} 個項目等待中"
@@ -3634,7 +3634,7 @@ elevate.items_waiting_other:
   ru: "Ожидают элементы: %{count}"
   fr: "%{count} éléments en attente"
   ko: "항목 %{count}개 대기 중"
-  uk: "Очікують елементи: %{count}"
+  uk: "Елементів в очікуванні: %{count}"
 elevate.not_approved:
   en: "Not approved. Nothing was changed."
   zh-TW: "未獲同意，沒有做任何變更。"

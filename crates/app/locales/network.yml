@@ -27,7 +27,7 @@ net.login_intro:
   ru: "Введите имя пользователя и пароль для %{name}"
   fr: "Saisissez le nom d'utilisateur et le mot de passe pour %{name}"
   ko: "%{name}의 사용자 이름과 암호를 입력하세요"
-  uk: "Введіть ім'я користувача та пароль для %{name}"
+  uk: "Введіть ім’я користувача та пароль для %{name}"
 net.login_ok:
   en: Sign in
   zh-TW: 登入
@@ -123,7 +123,7 @@ net.user:
   ru: "Имя пользователя"
   fr: "Nom d'utilisateur"
   ko: "사용자 이름"
-  uk: "Ім'я користувача"
+  uk: "Ім’я користувача"
 net.user_optional:
   en: User name (leave empty to use your Windows account)
   zh-TW: "使用者名稱（使用目前的 Windows 帳戶則留空）"
@@ -135,7 +135,7 @@ net.user_optional:
   ru: "Имя пользователя (оставьте пустым, чтобы использовать учетную запись Windows)"
   fr: "Nom d'utilisateur (laissez vide pour utiliser votre compte Windows)"
   ko: "사용자 이름(비워 두면 Windows 계정 사용)"
-  uk: "Ім'я користувача (залиште порожнім, щоб використати обліковий запис Windows)"
+  uk: "Ім’я користувача (залиште порожнім, щоб використати обліковий запис Windows)"
 net.user_hint:
   en: 'name, or DOMAIN\name'
   zh-TW: '名稱，或 網域\名稱'
@@ -147,7 +147,7 @@ net.user_hint:
   ru: "имя или ДОМЕН\\имя"
   fr: "nom, ou DOMAINE\\nom"
   ko: "이름 또는 DOMAIN\\이름"
-  uk: "ім'я або ДОМЕН\\ім'я"
+  uk: "ім’я або ДОМЕН\\ім’я"
 net.password:
   en: Password
   zh-TW: 密碼
@@ -171,7 +171,7 @@ net.remember:
   ru: "Запомнить мои учетные данные (хранятся в Windows)"
   fr: "Mémoriser mes informations d'identification (conservées par Windows)"
   ko: "내 자격 증명 기억(Windows에서 보관)"
-  uk: "Запам'ятати мої облікові дані (зберігаються у Windows)"
+  uk: "Запам’ятати мої облікові дані (зберігаються у Windows)"
 net.need_folder:
   en: 'Enter a shared folder, like \\server\share'
   zh-TW: "請輸入共用資料夾，例如 \\\\server\\share"
@@ -195,7 +195,7 @@ net.need_user:
   ru: "Введите имя пользователя"
   fr: "Saisissez un nom d'utilisateur"
   ko: "사용자 이름을 입력하세요"
-  uk: "Введіть ім'я користувача"
+  uk: "Введіть ім’я користувача"
 net.failed:
   en: Couldn't connect
   zh-TW: 連線失敗
@@ -243,7 +243,7 @@ net.bad_login:
   ru: "Неверное имя пользователя или пароль"
   fr: "Le nom d'utilisateur ou le mot de passe est incorrect"
   ko: "사용자 이름 또는 암호가 올바르지 않습니다"
-  uk: "Неправильне ім'я користувача або пароль"
+  uk: "Неправильне ім’я користувача або пароль"
 net.conflict:
   en: This server is already connected with another account. Disconnect that first.
   zh-TW: "已經用另一個帳戶連線到這台伺服器，請先中斷該連線再試一次"
@@ -423,7 +423,7 @@ net.remote_path:
   ru: "Папка на сервере (необязательно)"
   fr: "Dossier sur le serveur (facultatif)"
   ko: "서버의 폴더(선택 사항)"
-  uk: "Папка на сервері (необов'язково)"
+  uk: "Папка на сервері (необов’язково)"
 net.user_dav:
   en: User name (optional)
   zh-TW: 使用者名稱（選填）
@@ -435,7 +435,7 @@ net.user_dav:
   ru: "Имя пользователя (необязательно)"
   fr: "Nom d'utilisateur (facultatif)"
   ko: "사용자 이름(선택 사항)"
-  uk: "Ім'я користувача (необов'язково)"
+  uk: "Ім’я користувача (необов’язково)"
 net.sign_in_with:
   en: Sign in with
   zh-TW: 登入方式
@@ -495,7 +495,7 @@ net.need_host:
   ru: "Введите имя или адрес сервера"
   fr: "Saisissez un nom ou une adresse de serveur"
   ko: "서버 이름 또는 주소를 입력하세요"
-  uk: "Введіть ім'я або адресу сервера"
+  uk: "Введіть ім’я або адресу сервера"
 net.bad_address:
   en: Check the server name and port
   zh-TW: 請檢查伺服器名稱和連接埠
@@ -507,7 +507,7 @@ net.bad_address:
   ru: "Проверьте имя сервера и порт"
   fr: "Vérifiez le nom du serveur et le port"
   ko: "서버 이름과 포트를 확인하세요"
-  uk: "Перевірте ім'я сервера й порт"
+  uk: "Перевірте ім’я сервера й порт"
 net.need_key:
   en: Enter the path of your private key file
   zh-TW: 請輸入私密金鑰檔的路徑
@@ -579,7 +579,7 @@ net.key_changed_body:
   ru: "У %{host} больше нет ключа, который Arke видел раньше. Возможно, кто-то перехватывает подключение. Продолжайте, только если знаете, что сервер переустановили или его ключ заменили."
   fr: "%{host} n'a plus la clé qu'Arke avait vue auparavant. Quelqu'un intercepte peut-être la connexion. Ne continuez que si vous savez que le serveur a été réinstallé ou que sa clé a été remplacée."
   ko: "%{host}에서 Arke가 이전에 확인한 키가 더 이상 사용되지 않습니다. 누군가 연결을 가로채고 있을 수 있습니다. 서버를 다시 설치했거나 키를 교체한 것을 알고 있는 경우에만 계속하세요."
-  uk: "%{host} більше не має ключа, який Arke бачив раніше. Можливо, хтось перехоплює з'єднання. Продовжуйте, лише якщо знаєте, що сервер перевстановили або його ключ замінили."
+  uk: "%{host} більше не має ключа, який Arke бачив раніше. Можливо, хтось перехоплює з’єднання. Продовжуйте, лише якщо знаєте, що сервер перевстановили або його ключ замінили."
 net.key_replace:
   en: Replace key and connect
   zh-TW: 取代金鑰並連線

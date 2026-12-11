@@ -450,7 +450,7 @@ scope.computer_prompt:
   ru: "Введите имя для поиска на этом компьютере"
   fr: "Saisissez un nom pour rechercher dans ce PC"
   ko: "이름을 입력하여 내 PC 검색"
-  uk: "Введіть ім'я для пошуку на цьому ПК"
+  uk: "Введіть ім’я для пошуку на цьому ПК"
 scope.results_incomplete:
   en: results may be incomplete while indexing
   zh-TW: 索引建立中，結果可能不完整
@@ -474,7 +474,7 @@ scope.building_hint:
   ru: "Результаты появятся, когда индекс будет готов"
   fr: "Les résultats apparaîtront quand l'index sera prêt"
   ko: "인덱스가 준비되면 결과가 표시됩니다"
-  uk: "Результати з'являться, коли індекс буде готовий"
+  uk: "Результати з’являться, коли індекс буде готовий"
 scope.widen_subfolders:
   en: Search subfolders
   zh-TW: "搜尋子資料夾"
@@ -1897,7 +1897,7 @@ col.name:
   ru: "Имя"
   fr: "Nom"
   ko: "이름"
-  uk: "Ім'я"
+  uk: "Ім’я"
 col.location:
   en: Location
   zh-TW: 位置
@@ -1993,7 +1993,7 @@ col.link_target:
   ru: "Объект ссылки"
   fr: "Cible du lien"
   ko: "링크 대상"
-  uk: "Об'єкт посилання"
+  uk: "Об’єкт посилання"
 col.dimensions:
   en: Dimensions
   zh-TW: 影像尺寸
@@ -2041,7 +2041,7 @@ list.search_prompt:
   ru: "Введите имя для поиска в этой папке и ее подпапках"
   fr: "Saisissez un nom pour rechercher dans ce dossier et ses sous-dossiers"
   ko: "이름을 입력하여 이 폴더와 하위 폴더 검색"
-  uk: "Введіть ім'я для пошуку в цій папці та її підпапках"
+  uk: "Введіть ім’я для пошуку в цій папці та її підпапках"
 list.search_in_prompt:
   en: "Type a name to search %{name} and its subfolders"
   zh-TW: "輸入名稱搜尋 %{name} 與子資料夾"
@@ -2053,7 +2053,7 @@ list.search_in_prompt:
   ru: "Введите имя для поиска в «%{name}» и его подпапках"
   fr: "Saisissez un nom pour rechercher dans %{name} et ses sous-dossiers"
   ko: "이름을 입력하여 %{name}과(와) 하위 폴더 검색"
-  uk: "Введіть ім'я для пошуку в «%{name}» та її підпапках"
+  uk: "Введіть ім’я для пошуку в «%{name}» та її підпапках"
 list.no_match:
   en: No matching items
   zh-TW: 沒有符合的項目
@@ -2341,7 +2341,7 @@ preview.lens:
   ru: "Объектив"
   fr: "Objectif"
   ko: "렌즈"
-  uk: "Об'єктив"
+  uk: "Об’єктив"
 preview.exposure:
   en: Exposure
   zh-TW: 曝光
@@ -2965,7 +2965,7 @@ props.shortcut_target:
   ru: "Объект"
   fr: "Cible"
   ko: "대상"
-  uk: "Об'єкт"
+  uk: "Об’єкт"
 props.used:
   en: Used
   zh-TW: 已使用
