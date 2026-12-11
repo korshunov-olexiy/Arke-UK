@@ -818,7 +818,7 @@ archive.system_missing:
   ru: "Для открытия файлов %{format} требуется Windows 11 версии 23H2 или новее"
   fr: "L'ouverture des fichiers %{format} nécessite Windows 11 version 23H2 ou ultérieure"
   ko: "%{format} 파일을 열려면 Windows 11 버전 23H2 이상이 필요합니다"
-  uk: "Щоб відкривати файли %{format}, потрібна Windows 11 версії 23H2 або новіша"
+  uk: "Для відкриття файлів %{format} потрібна Windows 11 версії 23H2 або новіша"
 archive.system_unsupported:
   en: "This version of Windows can't read this %{format} file (%{error}). The file may be damaged, or it may need Windows 11 version 23H2 or later."
   zh-TW: "這個 Windows 版本無法讀取這個 %{format} 檔（%{error}）。檔案可能已損毀，或需要 Windows 11 23H2 以上版本。"
