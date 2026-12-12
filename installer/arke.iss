@@ -95,6 +95,7 @@ RestartApplications=no
 ; translations in some versions).
 #define ZhTw FileExists(CompilerPath + "Languages\ChineseTraditional.isl")
 #define ZhCn FileExists(CompilerPath + "Languages\ChineseSimplified.isl")
+#define Uk FileExists(CompilerPath + "Languages\Ukrainian.isl")
 
 [Languages]
 Name: "en"; MessagesFile: "compiler:Default.isl"
@@ -104,10 +105,16 @@ Name: "zhtw"; MessagesFile: "compiler:Languages\ChineseTraditional.isl"
 #if ZhCn
 Name: "zhcn"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
 #endif
+#if Uk
+Name: "uk"; MessagesFile: "compiler:Languages\Ukrainian.isl"
+#endif
 
 [Messages]
 ; The tasks page starts the install (no Ready page), and its button says so.
 en.SelectTasksLabel2=Select the additional tasks you would like Setup to perform while installing [name], then click Install.
+#if Uk
+uk.SelectTasksLabel2=Виберіть додаткові завдання, які має виконати програма встановлення [name], і натисніть «Встановити».
+#endif
 
 [CustomMessages]
 en.KeepSettings=Keep your Arke settings, pinned folders and workspaces for next time?
@@ -116,6 +123,9 @@ zhtw.KeepSettings=要保留 Arke 的設定、釘選的資料夾和工作區，�
 #endif
 #if ZhCn
 zhcn.KeepSettings=要保留 Arke 的设置、固定的文件夹和工作区，下次安装时继续使用吗？
+#endif
+#if Uk
+uk.KeepSettings=Зберегти параметри Arke, закріплені папки та робочі області до наступного встановлення?
 #endif
 
 [Tasks]
