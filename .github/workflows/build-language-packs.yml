@@ -1,0 +1,58 @@
+name: External language packs prototype
+on:
+  push:
+    branches: [test/external-language-packs]
+permissions:
+  contents: read
+concurrency:
+  group: language-packs-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    timeout-minutes: 180
+    env:
+      ARKE_CHANNEL: dev
+      ARKE_RELEASES_REPO: ''
+      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER: rust-lld
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Confirm toolchain
+        run: |
+          rustup show
+          rustup target add x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { throw 'rustup failed' }
+          rustc --version
+      - name: Validate language packs (unit tests)
+        run: |
+          cargo test --locked -p arke-app --lib language_packs::tests -- --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Language pack unit tests failed' }
+      - name: Isolated runtime integration test (App, Core, Remote)
+        run: |
+          cargo test --locked -p arke-app --lib language_packs_runtime_end_to_end -- --ignored --test-threads=1
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime integration test failed' }
+      - name: Build unsigned portable development executable
+        run: |
+          cargo build --locked --profile release-fast -p arke-app --bin arke --target x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { throw 'Cargo build failed' }
+      - name: Package portable demo
+        run: |
+          $out = New-Item -ItemType Directory -Force -Path prototype-dist
+          Copy-Item 'target/x86_64-pc-windows-msvc/release-fast/arke.exe' $out
+          New-Item -ItemType File -Force -Path "$out/portable" | Out-Null
+          New-Item -ItemType Directory -Force -Path "$out/data/locales" | Out-Null
+          Copy-Item docs/language-packs/pl.yml "$out/data/locales/pl.yml"
+          Copy-Item docs/language-packs.md,LICENSE,NOTICE,THIRD_PARTY_LICENSES.md,THIRD_PARTY_NOTICES.md $out
+          $hash = (Get-FileHash "$out/arke.exe" -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -Path "$out/arke.exe.sha256" -Encoding ascii -Value "$hash  arke.exe"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Arke-language-packs-x64
+          path: prototype-dist/
+          if-no-files-found: error
+          retention-days: 14
