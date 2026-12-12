@@ -1,0 +1,69 @@
+name: Build Ukrainian installer (test)
+
+on:
+  push:
+    branches: [test/ukrainian-installer]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            target: x86_64-pc-windows-msvc
+          - arch: arm64
+            target: aarch64-pc-windows-msvc
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # same as upstream release.yml
+        with:
+          persist-credentials: false
+      - name: Install pinned Inno Setup
+        uses: ./.github/actions/install-inno-setup
+      - name: Require official Ukrainian language file
+        run: |
+          $isl = Join-Path (Split-Path -Parent $env:ISCC) 'Languages/Ukrainian.isl'
+          if (-not (Test-Path -LiteralPath $isl -PathType Leaf)) { throw "Missing language file: $isl" }
+          if (-not (Select-String -LiteralPath $isl -Pattern '^\s*LanguageID\s*=\s*\$0422\s*$' -Quiet)) {
+            throw 'Unexpected Ukrainian LanguageID'
+          }
+      - name: Build Arke (development build; no official updater)
+        env:
+          ARKE_CHANNEL: dev
+          ARKE_RELEASES_REPO: ''
+        run: |
+          $target = '${{ matrix.target }}'
+          rustup target add $target
+          if ($LASTEXITCODE -ne 0) { throw 'rustup failed' }
+          cargo build --locked --release -p arke-app --bin arke --target $target
+          if ($LASTEXITCODE -ne 0) { throw 'Cargo build failed' }
+      - name: Compile installer
+        run: |
+          $arch = '${{ matrix.arch }}'
+          $target = '${{ matrix.target }}'
+          $exe = (Resolve-Path "target/$target/release/arke.exe").Path
+          $iss = (Resolve-Path 'installer/arke.iss').Path
+          $out = (New-Item -ItemType Directory -Path installer-test-output -Force).FullName
+          & $env:ISCC '/DAppVersion=0.12.3' "/DArch=$arch" "/DSourceExe=$exe" "/O$out" $iss
+          if ($LASTEXITCODE -ne 0) { throw 'ISCC failed' }
+          $suffix = if ($arch -eq 'arm64') { '-arm64' } else { '' }
+          $name = "arke-0.12.3$suffix-setup.exe"
+          $file = Join-Path $out $name
+          if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing installer: $file" }
+          $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -LiteralPath "$file.sha256" -Value "$hash  $name" -Encoding ascii
+          Copy-Item LICENSE,NOTICE,THIRD_PARTY_LICENSES.md,THIRD_PARTY_NOTICES.md -Destination $out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # same as upstream release.yml
+        with:
+          name: Arke-UK-installer-${{ matrix.arch }}
+          path: installer-test-output/
+          if-no-files-found: error
+          retention-days: 14
