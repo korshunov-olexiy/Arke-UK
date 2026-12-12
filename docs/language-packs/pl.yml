@@ -1,0 +1,20 @@
+# Partial demo, not a complete Polish translation.
+schema: 1
+locale: pl
+name: "Polski (demo)"
+arke_version: "0.12.3"
+messages:
+  settings.title: "Ustawienia"
+  settings.menu: "Ustawienia"
+  settings.language: "Język"
+  settings.language_system: "Systemowy"
+  settings.language_pack_reload: "Wczytaj ponownie pakiety językowe"
+  settings.language_pack_status: "Pakiety zewnętrzne: %{count}; błędy: %{errors}"
+  settings.language_pack_missing: "Brak pakietu: %{code}"
+  home.title: "Strona główna"
+  menu.refresh: "Odśwież"
+  arke_core.type.folder: "Folder"
+  arke_core.type.file: "Plik"
+  arke_core.type.ext_file: "Plik %{ext}"
+  arke_remote.remote.no_host: "Nie można znaleźć serwera %{host}"
+  arke_remote.remote.timeout: "Serwer nie odpowiada"

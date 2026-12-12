@@ -202,6 +202,11 @@ pub fn language_changed() {
     SYSTEM_NAMES.lock().follow_language();
 }
 
+/// Invalidates sorting and displayed type labels after a runtime translation reload.
+pub fn translations_reloaded() {
+    NAMES_VERSION.fetch_add(1, Ordering::Relaxed);
+}
+
 /// The name for `ext` if Windows gave one; otherwise asks the lookup thread (once) and `None`.
 fn system_type_name(ext: &str) -> Option<Arc<str>> {
     let mut state = SYSTEM_NAMES.lock();

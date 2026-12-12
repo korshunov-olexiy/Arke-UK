@@ -1123,6 +1123,7 @@ pub(crate) struct DisplayPrefs {
     pub(crate) place_names: crate::place_names::Names,
     /// Language currently used for input placeholders.
     language: crate::settings::Language,
+    language_generation: u64,
     show_hidden: bool,
     /// Hidden-rules version the list was built with.
     hidden_rules: u32,
@@ -1148,6 +1149,7 @@ impl DisplayPrefs {
             network_thumbnails: settings.network_thumbnails,
             place_names: settings.place_names.clone(),
             language: crate::settings::Language::System,
+            language_generation: crate::language_packs::generation(),
             show_hidden: settings.show_hidden,
             hidden_rules: arke_core::entry::hidden_rules_version(),
             density: settings.density,
@@ -1497,8 +1499,10 @@ impl Explorer {
         self.display.network_thumbnails = settings.network_thumbnails;
         self.display.place_names = settings.place_names.clone();
         self.tree_setting(settings.details_tree);
-        if settings.language != self.display.language {
-            self.display.language = settings.language;
+        let generation = crate::language_packs::generation();
+        if settings.language != self.display.language || generation != self.display.language_generation {
+            self.display.language = settings.language.clone();
+            self.display.language_generation = generation;
             // Use the language from settings rather than the global locale; main's observer may not
             // have run yet.
             self.refresh_placeholders(&settings.language.locale(), cx);

@@ -80,6 +80,40 @@ impl rust_i18n::Backend for Packed {
     }
 }
 
+/// External strings override the compressed tables. Missing entries keep the existing fallback.
+pub(crate) struct Runtime;
+static EMBEDDED: Packed = Packed;
+
+impl rust_i18n::Backend for Runtime {
+    fn available_locales(&self) -> Vec<Cow<'_, str>> {
+        use rust_i18n::Backend as _;
+        let mut locales = EMBEDDED.available_locales();
+        for (code, _) in crate::language_packs::options() {
+            if !locales.iter().any(|locale| locale.as_ref() == code.as_str()) {
+                locales.push(Cow::Owned(code));
+            }
+        }
+        locales
+    }
+
+    fn translate(&self, locale: &str, key: &str) -> Option<Cow<'_, str>> {
+        use rust_i18n::Backend as _;
+        crate::language_packs::translate(locale, key)
+            .map(Cow::Owned)
+            .or_else(|| EMBEDDED.translate(locale, key))
+    }
+
+    fn messages_for_locale(&self, locale: &str) -> Option<Vec<(Cow<'_, str>, Cow<'_, str>)>> {
+        use rust_i18n::Backend as _;
+        let mut entries: std::collections::BTreeMap<_, _> = EMBEDDED
+            .messages_for_locale(locale).unwrap_or_default().into_iter().collect();
+        for (key, value) in crate::language_packs::messages(locale) {
+            entries.insert(Cow::Owned(key), Cow::Owned(value));
+        }
+        (!entries.is_empty()).then(|| entries.into_iter().collect())
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use rust_i18n::Backend as _;

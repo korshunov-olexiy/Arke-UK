@@ -757,7 +757,7 @@ pub(crate) enum FolderOrder {
 }
 
 /// UI language.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub(crate) enum Language {
     #[default]
@@ -773,14 +773,21 @@ pub(crate) enum Language {
     Fr,
     Ko,
     Uk,
+    /// A locale discovered in the user’s external language packs.
+    External(String),
 }
 
 impl Language {
     /// Locale for this option. `ARKE_LANG` always wins (tests, debugging).
-    pub(crate) fn locale(self) -> String {
+    pub(crate) fn locale(&self) -> String {
         if std::env::var_os("ARKE_LANG").is_some() {
             return crate::platform::sys::ui_locale();
         }
+        self.selected_locale()
+    }
+
+    /// Locale selected in settings, independent of the debugging environment override.
+    pub(crate) fn selected_locale(&self) -> String {
         match self {
             Self::System => crate::platform::sys::ui_locale(),
             Self::ZhTw => "zh-TW".into(),
@@ -794,6 +801,13 @@ impl Language {
             Self::Fr => "fr".into(),
             Self::Ko => "ko".into(),
             Self::Uk => "uk".into(),
+            Self::External(code) => {
+                if crate::language_packs::contains(code) {
+                    code.clone()
+                } else {
+                    "en".into()
+                }
+            }
         }
     }
 }

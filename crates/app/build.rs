@@ -135,6 +135,25 @@ fn pack_interface_texts(manifest: &Path) {
     }
 }
 
+/// Canonical English keys and texts, including the dependency namespaces used by extend!.
+/// Kept compressed and only unpacked if a language pack needs validation.
+fn pack_language_schema(manifest: &Path) {
+    let mut entries = std::collections::BTreeMap::new();
+    for (dir, prefix) in [("locales", ""), ("../core/locales", "arke_core."),
+                          ("../remote/locales", "arke_remote.")] {
+        let dir = manifest.join(dir);
+        println!("cargo:rerun-if-changed={}", dir.display());
+        let languages = rust_i18n_support::load_locales(&dir.display().to_string(), |_| false);
+        let english = languages.get("en").unwrap_or_else(|| panic!("no English in {}", dir.display()));
+        for (key, text) in english {
+            assert!(!key.contains('\0') && !text.contains('\0'));
+            assert!(entries.insert(format!("{prefix}{key}"), text.clone()).is_none());
+        }
+    }
+    let parts: Vec<&str> = entries.iter().flat_map(|(k, v)| [k.as_str(), v.as_str()]).collect();
+    pack("language-schema.z", &parts.join("\0"));
+}
+
 /// The highlights' pictures for What's new, built into the exe: the last released version with
 /// highlights' in `assets/whats_new` (`cargo xtask version` puts them there), and for an RC or
 /// nightly build
@@ -332,6 +351,7 @@ fn main() {
     whats_new_media(&manifest, &channel);
     pack_documents(&manifest.join("../.."));
     pack_interface_texts(&manifest);
+    pack_language_schema(&manifest);
     delay_load();
 
     println!("cargo:rerun-if-changed=arke.rc");

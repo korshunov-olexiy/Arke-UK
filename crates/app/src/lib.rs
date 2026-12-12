@@ -81,6 +81,7 @@ mod global_search;
 mod home;
 mod instance;
 mod key_reorder;
+mod language_packs;
 mod layout;
 #[cfg(windows)]
 mod legacy_tools;
@@ -142,7 +143,7 @@ mod tests;
 rust_i18n::i18n!(
     "locales-in-texts-rs",
     fallback = "en",
-    backend = texts::Packed
+    backend = texts::Runtime
 );
 
 use std::path::Path;
@@ -509,6 +510,7 @@ fn app_main(mut args: Args) {
             },
             cx,
         );
+        language_packs::start(cx);
         follow_language_setting(&store, cx);
         follow_update_route(&store, cx);
         let remotes = remote_shell::start(&store, cx);

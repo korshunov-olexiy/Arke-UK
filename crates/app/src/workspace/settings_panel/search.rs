@@ -165,7 +165,7 @@ thread_local! {
     /// The lit row scrolls into view when it is next drawn.
     static REVEAL: Cell<bool> = const { Cell::new(false) };
     /// English text of each string of the UI language, lowercased, for that language.
-    static ENGLISH: RefCell<Option<(String, EnglishOf)>> = const { RefCell::new(None) };
+    static ENGLISH: RefCell<Option<(String, u64, EnglishOf)>> = const { RefCell::new(None) };
 }
 
 /// Each string of one UI language and its English text (lowercased), see [`english`].
@@ -338,7 +338,8 @@ fn english(text: &str) -> Vec<String> {
         return Vec::new();
     }
     ENGLISH.with_borrow_mut(|cache| {
-        if cache.as_ref().is_none_or(|(l, _)| *l != *locale) {
+        let generation = crate::language_packs::generation();
+        if cache.as_ref().is_none_or(|(l, g, _)| *l != *locale || *g != generation) {
             // Once per language: a few thousand strings, well under a millisecond.
             let backend = crate::_rust_i18n_backend();
             let mut map = EnglishOf::new();
@@ -352,11 +353,11 @@ fn english(text: &str) -> Vec<String> {
                         .push(en.to_lowercase());
                 }
             }
-            *cache = Some((locale.to_string(), map));
+            *cache = Some((locale.to_string(), generation, map));
         }
         cache
             .as_ref()
-            .and_then(|(_, map)| map.get(text).cloned())
+            .and_then(|(_, _, map)| map.get(text).cloned())
             .unwrap_or_default()
     })
 }

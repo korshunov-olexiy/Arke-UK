@@ -379,7 +379,7 @@ pub(in crate::workspace) fn row_desc(text: Cow<'static, str>) -> AnyElement {
 
 /// Dropdown for picking one of a few options. The button shows the current value; the list checks the selected one.
 /// While open, an invisible layer covers the rest so an outside click only closes the menu.
-pub(in crate::workspace) fn choice<T: Copy + PartialEq + 'static>(
+pub(in crate::workspace) fn choice<T: Clone + PartialEq + 'static>(
     id: &'static str,
     options: &[(T, Cow<'static, str>)],
     current: T,
@@ -405,7 +405,7 @@ pub(in crate::workspace) fn choice<T: Copy + PartialEq + 'static>(
     clippy::too_many_lines,
     reason = "Button, list and outside layer are parts of one control; splitting them makes it harder to read"
 )]
-pub(in crate::workspace) fn choice_with<T: Copy + PartialEq + 'static>(
+pub(in crate::workspace) fn choice_with<T: Clone + PartialEq + 'static>(
     id: &'static str,
     options: &[(T, Cow<'static, str>)],
     current: T,
@@ -469,9 +469,9 @@ pub(in crate::workspace) fn choice_with<T: Copy + PartialEq + 'static>(
     let appliers: std::rc::Rc<[Applier]> = options
         .iter()
         .map(|(value, _)| {
-            let value = *value;
+            let value = value.clone();
             let pick = pick.clone();
-            std::rc::Rc::new(move |cx: &mut App| pick(value, cx)) as Applier
+            std::rc::Rc::new(move |cx: &mut App| pick(value.clone(), cx)) as Applier
         })
         .collect();
     // Opens the list; `keyboard` when a key or a screen reader opened it (the cursor shows).
@@ -568,7 +568,7 @@ pub(in crate::workspace) fn choice_with<T: Copy + PartialEq + 'static>(
     let rows: std::rc::Rc<Vec<(T, SharedString)>> = std::rc::Rc::new(
         options
             .iter()
-            .map(|(value, label)| (*value, SharedString::from(label.to_string())))
+            .map(|(value, label)| (value.clone(), SharedString::from(label.to_string())))
             .collect(),
     );
     let row = {
@@ -606,7 +606,7 @@ pub(in crate::workspace) fn choice_with<T: Copy + PartialEq + 'static>(
                     None => row,
                 })
                 .on_click(move |_, _, cx| {
-                    pick(value, cx);
+                    pick(value.clone(), cx);
                     set_dropdown(&view, None, cx);
                 })
         }

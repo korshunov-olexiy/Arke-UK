@@ -368,18 +368,19 @@ pub(crate) fn follow_update_route(store: &gpui::Entity<settings::SettingsStore>,
 }
 
 pub(crate) fn follow_language_setting(store: &gpui::Entity<settings::SettingsStore>, cx: &mut App) {
-    let mut applied: Option<settings::Language> = None;
+    let mut applied = (store.read(cx).settings.language.clone(), crate::language_packs::generation());
+    apply_language(&applied.0.locale(), false, cx);
     cx.observe(store, move |store, cx| {
-        let language = store.read(cx).settings.language;
-        if applied == Some(language) {
+        let language = store.read(cx).settings.language.clone();
+        let generation = crate::language_packs::generation();
+        if applied.0 == language && applied.1 == generation {
             return;
         }
-        applied = Some(language);
-        apply_language(&language.locale(), cx);
+        let reloaded = applied.1 != generation;
+        applied = (language, generation);
+        apply_language(&applied.0.locale(), reloaded, cx);
     })
     .detach();
-    // Also apply what is set now: the observer only hears later changes.
-    apply_language(&store.read(cx).settings.language.locale(), cx);
 }
 
 /// Starts looking up Windows' names for file types (all of them, when Arke speaks Windows' language); windows
@@ -407,7 +408,7 @@ pub(crate) fn start_type_names(cx: &mut App) {
 }
 
 /// Switches strings and the text locale to `locale`, repainting if either changed.
-fn apply_language(locale: &str, cx: &mut App) {
+fn apply_language(locale: &str, reloaded: bool, cx: &mut App) {
     // Text is laid out in the UI language's locale, so DirectWrite falls back to fonts of that
     // language: Simplified text gets Simplified glyphs on a Traditional system and vice versa
     // (see `platform::sys::text_locale`).
@@ -421,7 +422,10 @@ fn apply_language(locale: &str, cx: &mut App) {
         arke_core::format::language_changed();
         changed = true;
     }
-    if changed {
+    if reloaded {
+        arke_core::format::translations_reloaded();
+    }
+    if changed || reloaded {
         cx.refresh_windows();
     }
 }
