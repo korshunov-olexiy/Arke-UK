@@ -95,7 +95,7 @@ type.msi:
   ru: "Windows Installer"
   fr: "Windows Installer"
   ko: "Windows Installer"
-  uk: "Windows Installer"
+  uk: "Пакет інсталятора Windows"
 type.dll:
   en: Application Extension
   zh-TW: 應用程式擴充

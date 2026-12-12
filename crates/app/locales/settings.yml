@@ -3652,7 +3652,7 @@ settings.verify_copies_desc:
   ru: "Читает каждую копию обратно и сравнивает с оригиналом. Занимает больше времени."
   fr: "Relit chaque copie et la compare à l'original. Prend plus de temps."
   ko: "각 복사본을 다시 읽어 원본과 비교합니다. 시간이 더 걸립니다."
-  uk: "Читає кожну копію назад і порівнює з оригіналом. Займає більше часу."
+  uk: "Повторно зчитує кожну копію та порівнює її з оригіналом. Потребує більше часу."
 settings.external_copy:
   en: External copy program
   zh-TW: 外部複製程式

@@ -727,7 +727,7 @@ sidebar.close_side:
   ru: "Закрыть активную сторону"
   fr: "Fermer le côté actif"
   ko: "활성 쪽 닫기"
-  uk: "Закрити активну сторону"
+  uk: "Закрити активну панель"
 sidebar.unsplit:
   en: "Back to one pane"
   zh-TW: 取消分割
